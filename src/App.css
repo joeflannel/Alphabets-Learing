@@ -1,0 +1,105 @@
+/* Tailwind in index.css handles styling. Minimal reset preserved. */
+* { box-sizing: border-box; }
+
+/* MapRunner visuals */
+.maprunner {
+  --angle1: 25deg;
+  --angle2: 155deg;
+  --angle3: 285deg;
+}
+.maprunner-layer {
+  position: absolute;
+  inset: -25%;
+  background-size: 24px 160px, 24px 160px;
+  background-repeat: repeat;
+  opacity: 0.5;
+  animation-name: maprunner-flow;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  filter: drop-shadow(0 0 6px rgba(16,185,129,0.2));
+}
+.maprunner .layer-1 {
+  transform: rotate(var(--angle1));
+  background-image:
+    linear-gradient(to bottom, transparent 0 74%, #16a34a 74% 80%, transparent 80% 100%),
+    linear-gradient(to bottom, transparent 0 24%, #16a34a 24% 30%, transparent 30% 100%);
+}
+.maprunner .layer-2 {
+  transform: rotate(var(--angle2));
+  background-image:
+    linear-gradient(to bottom, transparent 0 70%, #10b981 70% 76%, transparent 76% 100%),
+    linear-gradient(to bottom, transparent 0 20%, #10b981 20% 26%, transparent 26% 100%);
+  opacity: 0.45;
+}
+.maprunner .layer-3 {
+  transform: rotate(var(--angle3));
+  background-image:
+    linear-gradient(to bottom, transparent 0 66%, #22c55e 66% 72%, transparent 72% 100%),
+    linear-gradient(to bottom, transparent 0 16%, #22c55e 16% 22%, transparent 22% 100%);
+  opacity: 0.35;
+}
+@keyframes maprunner-flow {
+  from { background-position: 0 0, 12px 80px; }
+  to   { background-position: 0 160px, 12px 240px; }
+}
+
+/* Light theme overrides */
+.light-theme header {
+  background: rgba(250, 247, 240, 0.7);
+  border-color: rgba(210, 200, 180, 0.6);
+}
+.light-theme header .border-neutral-800 { border-color: rgba(210, 200, 180, 0.6) !important; }
+.light-theme header .bg-neutral-900 { background-color: #ffffff !important; }
+.light-theme header .hover\:bg-neutral-800:hover { background-color: #f3f4f6 !important; }
+.light-theme .border-neutral-800\/60 { border-color: #e5e7eb !important; }
+.light-theme .border-neutral-800\/80 { border-color: #e5e7eb !important; }
+.light-theme .border-neutral-900\/20 { border-color: #e5e7eb !important; }
+.light-theme .bg-neutral-900\/80 { background-color: #ffffff !important; }
+.light-theme .bg-neutral-900\/70 { background-color: #ffffff !important; }
+.light-theme .bg-neutral-900\/60 { background-color: #ffffff !important; }
+.light-theme .bg-neutral-900 { background-color: #ffffff !important; }
+.light-theme .hover\:bg-neutral-800:hover { background-color: #f3f4f6 !important; }
+.light-theme .text-white { color: #2b2a28 !important; }
+.light-theme .text-white\/90 { color: rgba(43,42,40,0.9) !important; }
+.light-theme .text-white\/70 { color: rgba(43,42,40,0.7) !important; }
+.light-theme .text-white\/60 { color: rgba(43,42,40,0.6) !important; }
+.light-theme .text-white\/50 { color: rgba(43,42,40,0.5) !important; }
+.light-theme .text-white\/40 { color: rgba(43,42,40,0.4) !important; }
+.light-theme .shadow-black\/20 { --tw-shadow-color: rgba(0,0,0,0.15) !important; }
+.light-theme .rounded-xl.border { border-color: #e5e7eb !important; }
+.light-theme .bg-neutral-950\/60 { background-color: rgba(255,255,255,0.6) !important; }
+
+/* Light theme: make cards and image frames grey, not dark */
+.light-theme .border-neutral-700 { border-color: #e5e7eb !important; }
+.light-theme .bg-neutral-800\/80 { background-color: #ffffff !important; }
+.light-theme .bg-neutral-800 { background-color: #ffffff !important; }
+.light-theme .hover\:bg-neutral-700\/90:hover { background-color: #f3f4f6 !important; }
+
+/* Make the letters count chip text black in light mode */
+.light-theme [data-tour="card-letters"] { color: #000 !important; }
+
+/* Lighten alphabet card images in light mode */
+.light-theme img[src*="images/"] {
+  filter: brightness(1.15) contrast(0.95);
+}
+
+/* Cover any lingering dark bg utilities the cards may use */
+.light-theme [class*="bg-neutral-9"],
+.light-theme [class*="bg-neutral-8"],
+.light-theme [class*="bg-neutral-7"] {
+  background-color: #ffffff !important;
+}
+.light-theme [class*="border-neutral-9"],
+.light-theme [class*="border-neutral-8"],
+.light-theme [class*="border-neutral-7"] {
+  border-color: #e5e7eb !important;
+}
+
+/* Allow Swiper slides to peek beyond the container */
+.swiper {
+  overflow: visible !important;
+}
+.swiper-wrapper {
+  overflow: visible !important;
+}
+

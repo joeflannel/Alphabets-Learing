@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Alphabet Mind</string>
+    <string name="title_activity_main">Alphabet Mind</string>
+    <string name="package_name">com.alphabet.mind</string>
+    <string name="custom_url_scheme">com.alphabet.mind</string>
+</resources>
